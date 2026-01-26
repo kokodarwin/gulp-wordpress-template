@@ -1,0 +1,558 @@
+@use "foundation"as *;
+
+.p-header {
+  width: 100%;
+  height: rem(80);
+  padding: 0;
+  right: 0;
+  z-index: 100;
+  transition: 0.5s all;
+  // position: fixed;
+
+  @include mq("md") {
+    width: 100%;
+    height: rem(48);
+  }
+}
+
+
+
+.p-header__inner {
+  background-color: #fff;
+  width: 100%;
+  padding-left: rem(20);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  height: inherit;
+  z-index: 10;
+
+  @include mq("md") {
+    padding-left: 0;
+  }
+
+}
+
+.p-header__logo {
+  max-width: 100%;
+
+  @include mq("md") {
+    position: absolute;
+    top: rem(8);
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: rem(170);
+    width: 100%;
+  }
+
+  a {
+    img {
+      width: rem(200);
+      max-width: 100%;
+
+
+
+      @include mq("lg") {
+        width: rem(150);
+      }
+
+      @include mq("md") {
+        width: rem(170);
+      }
+
+
+
+
+    }
+  }
+}
+
+
+
+.p-header__wrap {
+  display: flex;
+  height: inherit;
+}
+
+.p-header__contact {
+  width: rem(250);
+  max-width: 100%;
+  background-color: $theme;
+  color: $white;
+  transition: .3s background-color;
+
+  @include mq("lg") {
+    width: rem(180);
+  }
+
+  @include mq("md") {
+    display: none;
+  }
+
+
+}
+
+@media screen and (min-width:980px) {
+  .p-header__contact:hover {
+    background-color: #0B4FAA;
+    transition: .3s background-color;
+  }
+}
+
+
+.p-header__contact a {
+  height: rem(80);
+  display: grid;
+  place-content: center;
+}
+
+.p-header__contactTxt {
+  font-size: rem(16);
+  font-weight: 300;
+  position: relative;
+  padding-left: rem(35);
+
+  @include mq("lg") {
+    padding-left: rem(20);
+    font-size: rem(12);
+  }
+
+  &::before {
+    position: absolute;
+    content: '';
+    width: rem(24);
+    height: rem(17);
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: url(../images/common/mail.svg) center center /contain no-repeat;
+
+    @include mq("lg") {
+      width: rem(18);
+      height: rem(11);
+    }
+  }
+
+}
+
+// ヘッダーのアニメーション
+header.UpMove {
+  animation: UpAnime 0.5s forwards;
+}
+
+@keyframes UpAnime {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-100px);
+  }
+}
+
+header.DownMove {
+  animation: DownAnime 0.5s forwards;
+  top: 0px;
+  background-color: #fff;
+}
+
+@keyframes DownAnime {
+  from {
+    opacity: 0;
+    transform: translateY(-100px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+
+
+.p-pcNav {
+  height: inherit;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+
+
+
+  @include mq("md") {
+    display: none;
+  }
+}
+
+.p-pcNav__item {
+  height: inherit;
+  padding: 0 rem(20);
+
+  @media screen and (max-width:1350px) {
+    padding: 0 rem(20);
+
+  }
+
+  @media screen and (max-width:1100px) {
+    padding: 0 rem(10);
+
+  }
+
+}
+
+.p-pcNav__item:last-child {
+  padding-right: rem(40);
+
+  @include mq("lg") {
+    padding-right: rem(20);
+  }
+}
+
+.p-pcNav__item {
+  position: relative;
+
+  &::before {
+    position: absolute;
+    content: '';
+    width: 1px;
+    height: rem(20);
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    background-color: $theme;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s all;
+
+  }
+}
+
+
+
+
+.p-pcNav__item.is-current {
+  &::before {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+
+
+@media screen and (min-width:769px) {
+  .p-pcNav__item:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transition: .3s all;
+  }
+}
+
+
+
+
+.p-pcNav__link {
+  display: block;
+  font-size: rem(16);
+  color: $black;
+  font-weight: 300;
+  height: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+
+  @media screen and (max-width:1350px) {
+    font-size: rem(12);
+
+  }
+
+
+
+
+  span {
+    display: block;
+    position: relative;
+
+    &::after {
+      position: absolute;
+      content: '';
+      width: 100%;
+      height: 1px;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      background-color: $white;
+      opacity: 0;
+      transition: .3s all;
+    }
+  }
+}
+
+@media screen and (min-width:980px) {
+  .p-pcNav__link:hover span:after {
+    opacity: 1;
+    transition: 0.3s all;
+  }
+}
+
+.p-pcNav__tel {
+  &::before {
+    margin-right: 7px;
+    content: '';
+    width: rem(14);
+    height: rem(14);
+    display: inline-block;
+  }
+}
+
+.p-pcNav__contact {
+  box-sizing: border-box;
+  width: rem(83);
+  height: rem(83) !important;
+  background-color: #3D4346;
+  padding-top: rem(10);
+  transition: .3s all;
+  color: $white;
+
+  a {
+    height: rem(83) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  img {
+    margin-top: rem(6);
+    width: rem(25);
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  span {
+    margin-top: rem(15);
+    font-size: rem(12);
+    letter-spacing: .05em;
+  }
+}
+
+@media screen and (min-width:1281px) {
+  .p-pcNav__contact:hover {
+    background-color: #B79F77;
+    transition: .3s all;
+  }
+
+  .p-header__link:hover {
+    opacity: .7;
+    transition: .3s;
+  }
+}
+
+.current-page {
+  .hover-line:after {
+    opacity: 1;
+  }
+}
+
+
+.js-fixed+main>.js-mv {
+  margin: rem(0) rem(23) 0;
+  transition: .3s all;
+}
+
+.c-hamburger-outer {
+  display: none;
+
+  @include mq("md") {
+    display: block;
+    position: relative;
+    margin-right: auto;
+    z-index: 2;
+    width: rem(48);
+    height: rem(48);
+    background-color: $theme;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+  }
+}
+
+.c-hamburger {
+  z-index: 3;
+  display: block;
+  width: rem(20);
+  height: rem(16);
+  position: relative;
+  cursor: pointer;
+  transition: 0.3s all;
+}
+
+.c-hamburger span {
+  @include mq("md") {
+    display: inline-block;
+    transition: ease 0.5s all;
+    position: absolute;
+    height: 2px;
+    border-radius: 1px;
+    background-color: #fff;
+    width: 100%;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    top: calc((100% - 2px) / 2);
+  }
+}
+
+.c-hamburger span:nth-child(1) {
+  transform: translateY(-6px);
+}
+
+.c-hamburger span:nth-child(3) {
+  transform: translateY(6px);
+}
+
+/*OPEN時の動き*/
+
+.js-open .c-hamburger span {
+  transition: ease 0.5s;
+}
+
+.js-open .c-hamburger span:nth-child(1) {
+  transform: rotate(45deg);
+}
+
+.js-open .c-hamburger span:nth-child(2) {
+  opacity: 0;
+}
+
+.js-open .c-hamburger span:nth-child(3) {
+  transform: rotate(-45deg);
+  width: 100%;
+  left: 0;
+  right: 0;
+}
+
+//スクロールしないように
+body.noscroll {
+  overflow: hidden;
+}
+
+.c-spNav {
+  display: none;
+
+  @include mq("md") {
+    display: block;
+    -webkit-transition: ease 0.5s;
+    transition: ease 0.5s;
+    z-index: 5;
+    width: 100%;
+    height: 101vh;
+    background: $white;
+    color: #232323;
+    position: fixed;
+    top: 0;
+    left: 0;
+    color: $white;
+    opacity: 0;
+    visibility: hidden;
+    padding-bottom: rem(100);
+    // opacity: 1;
+    // visibility: visible;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+
+  }
+}
+
+.c-spNav__inner {
+  padding: rem(80) rem(15) rem(30);
+}
+
+.c-spNav.js-open {
+  opacity: 100;
+  visibility: visible;
+}
+
+
+.c-spNav__items {
+
+
+
+  @include mq("md") {
+    width: 100%;
+    margin-top: rem(30);
+  }
+
+
+}
+
+.c-spNav__item {
+
+  border-bottom: 1px solid $gray1;
+
+  &:first-of-type {
+    border-top: 1px solid $gray1;
+  }
+}
+
+.c-spNav__link {
+  display: block;
+  font-size: rem(16);
+  color: $black;
+  font-weight: 300;
+  position: relative;
+  padding: rem(17) 0;
+
+
+
+
+  &::after {
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    background-color: $white;
+    opacity: 0;
+    transition: .3s all;
+  }
+
+  span {
+    display: block;
+    font-family: $second-font-family;
+    font-size: rem(14);
+    font-weight: 400;
+  }
+}
+
+@media screen and (min-width:980px) {
+  .c-spNav__link:hover:after {
+    opacity: 1;
+    transition: 0.3s all;
+  }
+}
+
+.c-spNav__banner {
+  width: rem(340);
+  margin: rem(50) auto 0;
+}
+
+.c-spNav__logo {
+  width: rem(331);
+  margin: rem(82) auto 0;
+
+  @include mq("md") {
+    width: 210px;
+    margin: rem(40) auto 0;
+
+  }
+}
