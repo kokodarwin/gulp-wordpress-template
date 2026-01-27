@@ -1,0 +1,53 @@
+@use "foundation" as *;
+
+// ===========================================
+// About Section
+// ===========================================
+.p-about {
+  padding: rem(80) 0;
+  background: linear-gradient(to right, #F20003, #FF6568);
+
+  @include mq("md") {
+    padding: rem(60) 0;
+  }
+}
+
+.p-about__box {
+  background-color: $white;
+  border-radius: rem(25);
+  padding: rem(60);
+
+  @include mq("md") {
+    padding: rem(30) rem(20);
+  }
+}
+
+.p-about__head {
+  margin-bottom: rem(40);
+
+  @include mq("md") {
+    margin-bottom: rem(30);
+  }
+}
+
+.p-about__content {
+  max-width: rem(940);
+  margin: 0 auto;
+}
+
+.p-about__text {
+  font-size: rem(16);
+  line-height: 1.8;
+  text-align: center;
+  margin-bottom: rem(20);
+
+  @include mq("md") {
+    font-size: rem(14);
+    text-align: left;
+    margin-bottom: rem(15);
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}

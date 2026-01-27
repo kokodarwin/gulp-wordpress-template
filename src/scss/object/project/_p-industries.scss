@@ -1,0 +1,62 @@
+@use "foundation"as *;
+
+// ===========================================
+// Industries Section
+// ===========================================
+.p-industries {
+  padding-block: rem(58) rem(98);
+  background: linear-gradient(to bottom, rgba(242, 0, 3, 0.7), rgba(255, 101, 104, 0.7));
+
+  @include mq("md") {
+    padding: rem(60) 0;
+  }
+}
+
+.p-industries__head {
+
+
+  @include mq("md") {
+    margin-bottom: rem(40);
+  }
+}
+
+.p-industries__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: rem(30);
+  margin-top: rem(50);
+
+
+  @include mq("md") {
+    grid-template-columns: repeat(2, 1fr);
+    gap: rem(15);
+  }
+}
+
+.p-industries__item {
+  display: flex;
+  align-items: center;
+  background-color: $white;
+  border-radius: rem(50);
+  padding: rem(12) rem(16);
+
+  @include mq("md") {
+    padding: rem(12) rem(15);
+  }
+}
+
+.p-industries__icon {
+  margin-right: rem(15);
+  width: rem(78);
+
+}
+
+.p-industries__name {
+  font-size: rem(14);
+  font-weight: $bold;
+  color: $navy;
+
+  @include mq("md") {
+    font-size: rem(12);
+  }
+}

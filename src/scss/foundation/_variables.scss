@@ -7,7 +7,7 @@
 ////////////////////
 /// 
 // コンテンツのインナー幅（最も共通の幅が多い部分）
-$inner: 1300px;
+$inner: 1214px;
 
 // 余白
 $padding-pc: 25px;
@@ -19,9 +19,9 @@ $padding-sp: 20px;
 ////////////////////
 
 //ブレイクポイント
-$breakpoints: (sm: 375,
+$breakpoints: (sm: 600,
   md: 767,
-  lg: 1200,
+  lg: 1024,
   xl: 1440,
 );
 
@@ -38,28 +38,18 @@ $mediaquerys: (sm: "screen and (max-width: #{map.get($breakpoints,'sm')}px)",
 ////////////////////
 
 //フォントを変数に入れる
-$base-font-family: "ヒラギノ角ゴ ProN",
-"ヒラギノ角ゴ Pro W3",
-"Yu Gothic Medium",
-"游ゴシック Medium",
-YuGothic,
-"游ゴシック体",
-"HIragino Kaku Gothic Pro W6",
-"HIragino Kaku Gothic Pro",
-Meiryo,
-"メイリオ",
-Osaka,
-"ＭＳ Ｐゴシック",
-"MS P Gothic",
+$base-font-family: 'Zen Kaku Gothic New',
 sans-serif;
 $second-font-family: 'Noto Serif JP',
 serif;
+$accent-font-family: 'Plus Jakarta Sans',
+sans-serif;
 
 
 // フォントウェイト
 $thin: 300;
 $regular: 400;
-$semibold: 500;
+$medium: 500;
 $bold: 700;
 
 //サブセットを使う場合はここに記載
@@ -93,12 +83,13 @@ $bold: 700;
 
 //色指定
 $black: #000;
-$text: #333;
+$text: #222;
 $white: #fff;
-$theme: #003C8C;
+$theme: #F20003;
+$navy: #032D69;
 $gray1: #D9D9D9;
 $gray2: #F1F1F1;
-$red: #D22626;
+$gray3: #F5F5F5;
 $orange:orange;
 $green: #00A651;
 
@@ -106,9 +97,9 @@ $green: #00A651;
 // line-heightとletter-spacing
 ////////////////////
 
-$line-height-base:1.5;
+$line-height-base:1.6875;
 $line-height-heading:1.2;
-$letter-spacing-base:0.02em;
+$letter-spacing-base:0;
 $letter-spacing-heading:0.05em;
 
 

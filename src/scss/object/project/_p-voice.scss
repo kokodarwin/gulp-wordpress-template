@@ -1,0 +1,113 @@
+@use "foundation"as *;
+
+// ===========================================
+// Voice Section
+// ===========================================
+.p-voice {
+  padding-block: rem(53) rem(109);
+  background-color: $white;
+
+  @include mq("md") {
+    padding-block: rem(60);
+  }
+}
+
+
+.p-voice__list {
+
+  margin-top: rem(50);
+  display: flex;
+  flex-direction: column;
+  gap: rem(37);
+
+  @include mq("md") {
+    gap: rem(30);
+  }
+}
+
+.p-voice__item {
+  background-color: rgba($color: #D9D9D9, $alpha: .50);
+  border-radius: rem(10);
+  padding-block: rem(40);
+  padding-inline: rem(56);
+  display: flex;
+  align-items: flex-start;
+  gap: rem(30);
+
+  @include mq("md") {
+    flex-direction: column;
+    align-items: center;
+    padding: rem(30) rem(20);
+    gap: rem(20);
+  }
+}
+
+.p-voice__itemImage {
+  flex-shrink: 0;
+  width: rem(210);
+  height: rem(210);
+
+
+  @include mq("md") {
+    width: rem(150);
+    height: rem(150);
+  }
+
+}
+
+.p-voice__itemContent {
+  flex: 1;
+}
+
+.p-voice__itemMeta {
+  display: flex;
+  align-items: center;
+  margin-bottom: rem(20);
+  gap: rem(20);
+  flex-wrap: wrap;
+
+  @include mq("md") {
+    justify-content: center;
+    margin-bottom: rem(15);
+    gap: rem(10);
+  }
+}
+
+.p-voice__industry {
+  display: inline-block;
+  background: linear-gradient(to right, $navy, #1B53A2);
+  color: $white;
+  font-size: rem(18);
+  font-weight: $bold;
+  padding: rem(5) rem(20);
+  border-radius: rem(16);
+  line-height: 1;
+  min-width: rem(120);
+  text-align: center;
+
+  @include mq("md") {
+    font-size: rem(14);
+    padding: rem(4) rem(15);
+    min-width: rem(100);
+  }
+}
+
+.p-voice__company {
+  font-size: rem(24);
+  font-weight: $bold;
+  line-height: 1.2;
+
+  @include mq("md") {
+    font-size: rem(20);
+  }
+}
+
+.p-voice__itemText {
+  font-size: rem(16);
+  line-height: 1.8;
+  font-weight: $medium;
+
+  @include mq("md") {
+    font-size: rem(14);
+  }
+}
