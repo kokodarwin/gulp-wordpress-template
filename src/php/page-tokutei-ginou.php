@@ -49,7 +49,7 @@
             <ul class="p-problem__list">
                 <li class="p-problem__item">
                     <div class="p-problem__itemInner">
-                        <p class="p-problem__text">現場が<span class="u-text-red">人手不足</span>で<br>困っている</p>
+                        <p class="p-problem__text">現場が<span class="u-text-red">人手不足</span>で困っている</p>
                     </div>
                 </li>
                 <li class="p-problem__item">
@@ -59,7 +59,7 @@
                 </li>
                 <li class="p-problem__item">
                     <div class="p-problem__itemInner">
-                        <p class="p -problem__text">外国人採用に興味はあるが、<br><span class="u-text-red">手続き</span>がわからない</p>
+                        <p class="p-problem__text">外国人採用に興味はあるが、<br><span class="u-text-red">手続き</span>がわからない</p>
                     </div>
                 </li>
                 <li class="p-problem__item">
@@ -75,26 +75,29 @@
     <section class="p-solution" id="solution">
         <div class="p-solution__inner l-inner">
             <div class="p-solution__head">
-                <h2 class="p-solution__title">そのお悩み、ジアスの<br class="u-sp-only"><span class="u-text-red">「特定技能サービス」</span>が解決します</h2>
+                <h2 class="p-solution__title">
+                    そのお悩み、ジアスの <br>
+                    <span class="u-text-red">「特定技能サービス」</span>が解決します
+                </h2>
             </div>
             <ul class="p-solution__list">
                 <li class="p-solution__item">
                     <div class="p-solution__itemImage">
                         <img src="<?php echo get_template_directory_uri(); ?>/img/tokutei-ginou/solution1.png" alt="">
                     </div>
-                    <p class="p-solution__itemText">専門性・技能を有した<br>外国人をご紹介</p>
+                    <p class="p-solution__itemText --01"><span class="u-text-red">専門性・技能</span>を有した<br>外国人をご紹介</p>
                 </li>
                 <li class="p-solution__item">
                     <div class="p-solution__itemImage">
                         <img src="<?php echo get_template_directory_uri(); ?>/img/tokutei-ginou/solution2.png" alt="">
                     </div>
-                    <p class="p-solution__itemText">複雑な手続きは<br>”ジアスのチーム”が<br>サポート</p>
+                    <p class="p-solution__itemText --02"><span class="u-text-red">複雑な手続き</span>は<br>”ジアスのチーム”が<br>サポート</p>
                 </li>
                 <li class="p-solution__item">
                     <div class="p-solution__itemImage">
                         <img src="<?php echo get_template_directory_uri(); ?>/img/tokutei-ginou/solution3.png" alt="">
                     </div>
-                    <p class="p-solution__itemText p-solution__itemText--red">採用後の<br>フォローアップまで<br>ワンストップサポート</p>
+                    <p class="p-solution__itemText --03">採用後の<br>フォローアップまで<br><span class="u-text-red">ワンストップサポート</span></p>
                 </li>
             </ul>
         </div>
@@ -361,9 +364,8 @@
             <ul class="p-flow__list">
                 <li class="p-flow__item">
                     <div class="p-flow__icon">
-                        <img src="<?php echo get_template_directory_uri(); ?>/img/flow/icon-01.svg" alt="">
+                        <img src="<?php echo get_template_directory_uri(); ?>/img/tokutei-ginou/flow1.png" alt="">
                     </div>
-                    <span class="p-flow__arrow"></span>
                     <div class="p-flow__content">
                         <span class="p-flow__num">1</span>
                         <h3 class="p-flow__itemTitle">お問い合わせ</h3>
@@ -372,9 +374,8 @@
                 </li>
                 <li class="p-flow__item">
                     <div class="p-flow__icon">
-                        <img src="<?php echo get_template_directory_uri(); ?>/img/flow/icon-02.svg" alt="">
+                        <img src="<?php echo get_template_directory_uri(); ?>/img/tokutei-ginou/flow2.png" alt="">
                     </div>
-                    <span class="p-flow__arrow"></span>
                     <div class="p-flow__content">
                         <span class="p-flow__num">2</span>
                         <h3 class="p-flow__itemTitle">ヒアリング・求人票作成</h3>
@@ -383,9 +384,8 @@
                 </li>
                 <li class="p-flow__item">
                     <div class="p-flow__icon">
-                        <img src="<?php echo get_template_directory_uri(); ?>/img/flow/icon-03.svg" alt="">
+                        <img src="<?php echo get_template_directory_uri(); ?>/img/tokutei-ginou/flow3.png" alt="">
                     </div>
-                    <span class="p-flow__arrow"></span>
                     <div class="p-flow__content">
                         <span class="p-flow__num">3</span>
                         <h3 class="p-flow__itemTitle">候補者選定・面接</h3>
@@ -394,9 +394,8 @@
                 </li>
                 <li class="p-flow__item">
                     <div class="p-flow__icon">
-                        <img src="<?php echo get_template_directory_uri(); ?>/img/flow/icon-04.svg" alt="">
+                        <img src="<?php echo get_template_directory_uri(); ?>/img/tokutei-ginou/flow4.png" alt="">
                     </div>
-                    <span class="p-flow__arrow"></span>
                     <div class="p-flow__content">
                         <span class="p-flow__num">4</span>
                         <h3 class="p-flow__itemTitle">就業準備・入国手配</h3>
@@ -405,9 +404,8 @@
                 </li>
                 <li class="p-flow__item">
                     <div class="p-flow__icon">
-                        <img src="<?php echo get_template_directory_uri(); ?>/img/flow/icon-05.svg" alt="">
+                        <img src="<?php echo get_template_directory_uri(); ?>/img/tokutei-ginou/flow5.png" alt="">
                     </div>
-                    <span class="p-flow__arrow"></span>
                     <div class="p-flow__content">
                         <span class="p-flow__num">5</span>
                         <h3 class="p-flow__itemTitle">就業スタート</h3>
@@ -416,7 +414,7 @@
                 </li>
                 <li class="p-flow__item">
                     <div class="p-flow__icon">
-                        <img src="<?php echo get_template_directory_uri(); ?>/img/flow/icon-06.svg" alt="">
+                        <img src="<?php echo get_template_directory_uri(); ?>/img/tokutei-ginou/flow6.png" alt="">
                     </div>
                     <div class="p-flow__content">
                         <span class="p-flow__num">6</span>
@@ -430,7 +428,10 @@
     <!-- CTA Section -->
     <section class="p-cta" id="contact">
         <div class="p-cta__inner l-inner">
-            <h2 class="p-cta__title">お気軽にお問い合わせください。</h2>
+            <div class="p-cta__head c-headline c-headline--white">
+                <span class="c-headline__label">CONTACT</span>
+                <h2 class="c-headline__title">お気軽にお問い合わせください。</h2>
+            </div>
             <div class="p-cta__buttons">
                 <a href="#" class="p-cta__btn p-cta__btn--document">
                     <span class="p-cta__icon p-cta__icon--document"></span>
@@ -447,7 +448,7 @@
     <section class="p-faq" id="faq">
         <div class="p-faq__inner l-inner">
             <div class="p-faq__head c-headline">
-                <span class="c-headline__label">VOICE</span>
+                <span class="c-headline__label">FAQ</span>
                 <h2 class="c-headline__title"><span class="u-accent">よ</span>くある質問</h2>
             </div>
             <ul class="p-faq__list">

@@ -1,33 +1,28 @@
-@use "foundation" as *;
+@use "foundation"as *;
 
 // ===========================================
 // Flow Section
 // ===========================================
 .p-flow {
-  padding: rem(80) 0;
-  background-color: rgba(255, 255, 255, 0.25);
+  padding-block: rem(80) rem(93);
 
   @include mq("md") {
     padding: rem(60) 0;
   }
 }
 
-.p-flow__head {
-  margin-bottom: rem(50);
-
-  @include mq("md") {
-    margin-bottom: rem(40);
-  }
+.p-flow__inner.l-inner {
+  width: rem(1115);
 }
 
+.p-flow__head {}
+
 .p-flow__list {
+  margin-top: rem(80);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: rem(30);
+  gap: rem(32) rem(67);
 
-  @include mq("lg") {
-    grid-template-columns: repeat(2, 1fr);
-  }
 
   @include mq("md") {
     grid-template-columns: 1fr;
@@ -38,52 +33,33 @@
 .p-flow__item {
   position: relative;
   text-align: center;
+
+  &::before {
+    position: absolute;
+    content: '';
+    width: rem(53);
+    height: rem(41);
+    left: 100%;
+    top: rem(110);
+    background: url(../img/tokutei-ginou/deco_arrow.svg) center center /contain no-repeat;
+  }
+
+  &:last-child::before {
+    display: none;
+  }
+
 }
 
 .p-flow__icon {
-  width: rem(130);
-  height: rem(130);
-  margin: 0 auto rem(20);
-  background: linear-gradient(135deg, $navy 0%, #1B53A2 100%);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: rem(228);
+  margin-inline: auto;
 
-  @include mq("md") {
-    width: rem(100);
-    height: rem(100);
-    margin-bottom: rem(15);
-  }
-
-  img {
-    width: rem(60);
-    height: rem(60);
-
-    @include mq("md") {
-      width: rem(45);
-      height: rem(45);
-    }
-  }
 }
 
-.p-flow__arrow {
-  position: absolute;
-  top: rem(55);
-  right: rem(-25);
-  width: 0;
-  height: 0;
-  border-left: rem(15) solid $theme;
-  border-top: rem(10) solid transparent;
-  border-bottom: rem(10) solid transparent;
-
-  @include mq("lg") {
-    display: none;
-  }
-}
 
 .p-flow__content {
   text-align: left;
+  margin-top: rem(-18);
 }
 
 .p-flow__num {
@@ -92,7 +68,7 @@
   font-weight: $bold;
   color: $navy;
   line-height: 1;
-  margin-bottom: rem(5);
+  margin-right: rem(16);
 
   @include mq("md") {
     font-size: rem(48);
@@ -103,6 +79,7 @@
   font-size: rem(20);
   font-weight: $bold;
   margin-bottom: rem(15);
+  display: inline-block;
 
   @include mq("md") {
     font-size: rem(18);

@@ -3,8 +3,8 @@
 
 .p-header {
   width: 100%;
-  height: rem(80);
-  padding: 0;
+  height: rem(100);
+  background-color: $theme;
   position: fixed;
   top: 0;
   left: 0;
@@ -18,11 +18,7 @@
 }
 
 .p-header__inner {
-  background: linear-gradient(to right, #F20003, #FF6568);
-  width: 100%;
-  padding-left: rem(40);
   display: flex;
-  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   position: relative;
@@ -65,15 +61,14 @@
   display: flex;
   align-items: center;
   margin-left: auto;
-  margin-right: rem(20);
+  margin-right: rem(38);
 
-  @include mq("lg") {
-    margin-right: rem(10);
-  }
 
   @include mq("md") {
     display: none;
   }
+
+
 }
 
 .p-pcNav__items {
@@ -84,7 +79,7 @@
 
 .p-pcNav__item {
   height: inherit;
-  padding: 0 rem(15);
+  padding: 0 rem(10);
 
   @include mq("lg") {
     padding: 0 rem(10);
@@ -100,9 +95,9 @@
   align-items: center;
   justify-content: center;
   height: inherit;
-  font-size: rem(14);
+  font-size: rem(15);
   color: $white;
-  font-weight: $medium;
+  font-weight: $bold;
   position: relative;
   transition: opacity 0.3s;
 
@@ -136,6 +131,7 @@
   display: flex;
   height: inherit;
   align-items: center;
+  gap: rem(16);
 
   @include mq("md") {
     display: none;
@@ -147,17 +143,13 @@
   align-items: center;
   justify-content: center;
   padding: 0 rem(25);
-  height: rem(48);
-  font-size: rem(14);
+  height: rem(61);
+  font-size: rem(20);
   font-weight: $bold;
-  border-radius: rem(50);
+  border-radius: rem(10);
   transition: opacity 0.3s;
   box-shadow: 0 8px 6px rgba(0, 0, 0, 0.16);
 
-  @include mq("lg") {
-    padding: 0 rem(15);
-    font-size: rem(12);
-  }
 
   &:hover {
     opacity: 0.8;

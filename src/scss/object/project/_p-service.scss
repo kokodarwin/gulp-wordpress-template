@@ -14,7 +14,7 @@
 }
 
 .p-service__bg {
-  padding-block: rem(65) rem(145);
+  padding-block: rem(73) rem(145);
   width: rem(1454);
   max-width: 100%;
   margin-inline: auto;
@@ -31,13 +31,12 @@
     width: rem(1160);
     height: auto;
     aspect-ratio: 1031 / 1477;
-    right: rem(-200);
+    right: rem(-440);
     top: 0;
     background: url(../img/tokutei-ginou/service_bg.png) center center /cover no-repeat;
     z-index: 0;
 
   }
-
 
 }
 
@@ -52,7 +51,7 @@
 }
 
 .p-service__list {
-  margin-top: rem(50);
+  margin-top: rem(43);
   display: flex;
   flex-direction: column;
   gap: rem(38);
@@ -68,7 +67,9 @@
   max-width: 100%;
   gap: rem(57);
   background-color: $white;
-  padding: rem(35);
+
+  padding-block: rem(38);
+  padding-inline: rem(35);
   border-radius: rem(10);
   box-shadow: 0 rem(6) rem(6) rgba($black, 0.16);
   overflow: hidden;
@@ -96,7 +97,7 @@
 
 .p-service__itemTitleWrap {
   display: flex;
-  gap: rem(20);
+  gap: rem(33);
   align-items: center;
 }
 
@@ -131,7 +132,7 @@
 
 
 .p-service__itemText {
-  margin-top: rem(16);
+  margin-top: rem(18);
   font-family: $base-font-family;
   font-size: rem(16);
   font-weight: $medium;

@@ -25,7 +25,7 @@
   font-weight: $bold;
   color: #222; // Inherits from parent or can be overridden
   line-height: 1.4;
-  margin-top: rem(-20);
+  margin-top: rem(-28);
 
   @include mq("md") {
     font-size: rem(24);
@@ -36,14 +36,14 @@
 .c-headline__subtitle {
   display: inline-block;
   margin-top: rem(10);
-  padding-inline: rem(22);
-  padding-block: rem(10);
+  padding-inline: rem(31);
+  padding-block: rem(4);
   background-color: $theme;
   color: $white;
   font-family: $base-font-family;
   font-size: rem(39);
   font-weight: $bold;
-  line-height: 1.4;
+  line-height: 1.2;
 
   @include mq("md") {
     font-size: rem(24);

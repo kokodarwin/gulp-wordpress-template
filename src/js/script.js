@@ -1,11 +1,11 @@
-jQuery(function ($) {
+jQuery(function($) {
 
 
     var topBtn = $(".js-pagetop");
     topBtn.hide();
 
     // ボタンの表示設定
-    $(window).scroll(function () {
+    $(window).scroll(function() {
         if ($(this).scrollTop() > 80) {
             // 指定px以上のスクロールでボタンを表示
             topBtn.fadeIn();
@@ -16,7 +16,7 @@ jQuery(function ($) {
     });
 
     // ボタンをクリックしたらスクロールして上に戻る
-    topBtn.click(function () {
+    topBtn.click(function() {
         $("body,html").animate({
                 scrollTop: 0,
             },
@@ -33,7 +33,9 @@ jQuery(function ($) {
 
     function ScrollAnime() {
         var scroll = $(window).scrollTop();
-        if (scroll == 0) {} else if (elemTop > scroll || 0 > scroll - beforePos) {
+        if (scroll == 0) {
+
+        } else if (elemTop > scroll || 0 > scroll - beforePos) {
             $('header').removeClass('UpMove');
             $('header').addClass('DownMove');
         } else {
@@ -42,7 +44,7 @@ jQuery(function ($) {
         }
         beforePos = scroll;
     }
-    $(window).scroll(function () {
+    $(window).scroll(function() {
         ScrollAnime();
     });
 
@@ -70,7 +72,7 @@ jQuery(function ($) {
 
     // スムーススクロール (絶対パスのリンク先が現在のページであった場合でも作動)
 
-    $(document).on("click", 'a[href*="#"]', function () {
+    $(document).on("click", 'a[href*="#"]', function() {
         let time = 400;
         let header = $("header").innerHeight();
         let target = $(this.hash);
@@ -85,91 +87,19 @@ jQuery(function ($) {
         return false;
     });
 
-
-    //youtube
-    $(function () {
-        if ($(".js-modal-video").length) {
-            $(".js-modal-video").modalVideo({
-                channel: "youtube",
-                youtube: {
-                    controls: 1, // コントロール表示（0は非表示）
-                },
-            });
-        }
+    // アコーディオン
+    $('.p-faq__item').removeClass('is-open');
+    $(document).on('click', '.js-faq-trigger', function() {
+        var $item = $(this).closest('.p-faq__item');
+        $item.toggleClass('is-open');
     });
 
-
-    //モーダル複数
-    $('.js-modalOpen').click(function () {
-        var modalId = $(this).attr('data-modal');
-        $('.js-modalBlock').hide();
-        $('#' + modalId).fadeIn(500);
-        $('.js-modal').fadeIn(500);
-    });
-
-    $('.js-modalClose').click(function () {
-        $('.js-modal, .js-modalBlock').fadeOut(500);
-    });
-
-    $('.js-modal').click(function (event) {
-        if (!$(event.target).closest('.js-modalBlock').length) {
-            $('.js-modal, .js-modalBlock').fadeOut(500);
-        }
-    });
-
-    $('.js-modalBlock').click(function (event) {
-        event.stopPropagation();
-    });
-
-
-    //モーダル1つ
-    // $('.js-modalOpen').click(function() {
-    //     $('.js-modal').fadeIn(500);
-    // });
-
-    // $('.js-modalClose').click(function() {
-    //     $('.js-modal').fadeOut(500);
-    // });
-
-    // $('.js-modal').click(function(event) {
-    //     if (!$(event.target).closest('.js-modalBlock').length) {
-    //         $('.js-modal').fadeOut(500);
-    //     }
-    // });
-
-    // $('.js-modalBlock').click(function(event) {
-    //     event.stopPropagation();
-    // });
-
-    var swiper = new Swiper(".js-slider", {
-        loop: true,
-        effect: "fade",
-        speed: 2000,
-        allowTouchMove: false, // スワイプ無効
-        autoplay: {
-            delay: 2000,
-            disableOnInteraction: false,
-        },
-        slidesPerView: 1,
-        disableOnInteraction: false,
-        loopAdditionalSlides: 1,
-        centeredSlides: true,
-        // 前後の矢印
-        navigation: {
-            nextEl: '.js-bannerNext',
-            prevEl: '.js-bannerPrev',
-        },
-        pagination: {
-            el: ".p-slider__pagination",
-            clickable: true,
-        },
-    });
 
 });
 
 
 //gsap
-document.addEventListener("DOMContentLoaded", function (event) {
+document.addEventListener("DOMContentLoaded", function(event) {
     const loaderLogo = document.querySelector('.js-loader-logo');
     const loader = document.querySelector('.js-loader');
     // オープニングアニメ === === ==
@@ -201,7 +131,7 @@ document.addEventListener("DOMContentLoaded", function (event) {
                 display: "none",
             },
         )
-        window.addEventListener("load", function () {
+        window.addEventListener("load", function() {
             opening.play();
         });
     }

@@ -5,7 +5,7 @@
 // ===========================================
 
 .p-reason {
-  padding-block: rem(110) rem(135);
+  padding-block: rem(118) rem(135);
 
   @include mq("md") {
     padding-block: rem(60);
@@ -20,7 +20,7 @@
 }
 
 .p-reason__list {
-  margin-top: rem(50);
+  margin-top: rem(88);
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: rem(80) rem(55);
@@ -52,7 +52,7 @@
   align-items: flex-start;
   gap: rem(5);
   position: absolute;
-  top: 0;
+  top: rem(-22);
   left: 0;
 
 }

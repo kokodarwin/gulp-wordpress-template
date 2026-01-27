@@ -35,14 +35,22 @@ const themeName = "the-earth-lp";
 
 // PHP===========================================
 const phpCopy = (done) => {
-    return src('./src/php/**/*.{php,png,css}')
+    return src('./src/php/**/*.{php,png,css}', {
+            since: lastRun(phpCopy) // 変更されたファイルのみ処理
+        })
+        .pipe(changed(`../${themeName}`))
         .pipe(dest(`../${themeName}`));
 }
 
 
 // SCSS===========================================
 const compileSass = (done) => {
-    const postcssPlugins = [
+    // 開発時は軽量なプラグインのみ、本番時は全て適用
+    const postcssPlugins = isDevelopment ? [
+        autoprefixer({
+            cascade: false
+        })
+    ] : [
         autoprefixer({
             cascade: false
         }),
@@ -53,7 +61,9 @@ const compileSass = (done) => {
             sort: sortCSSmq
         }),
     ];
-    return src("./src/scss/**/*.scss", {
+
+    // style.scssのみをコンパイル（パーシャルファイルの変更も検知）
+    return src("./src/scss/style.scss", {
             sourcemaps: (isDevelopment ? true : false)
         })
         .pipe(plumber({
@@ -61,23 +71,24 @@ const compileSass = (done) => {
         }))
         .pipe(sassGlob())
         .pipe(sass.sync({
-            outputStyle: "expanded",
+            outputStyle: isDevelopment ? "expanded" : "compressed",
             includePaths: ['src/scss'],
-
+            // Sassのキャッシュを有効化（高速化）
+            fiber: false
         }))
         .pipe(postcss(postcssPlugins))
         .pipe(dest(`../${themeName}/css`, {
             sourcemaps: (isDevelopment ? "./sourcemaps" : false)
         }))
-        .pipe(notify({
-            message: 'Sassがコンパイルされました！',
-            onLast: true
-        }));
+        .pipe(browserSync.stream()); // streamでCSS注入（リロード不要）
 };
 
 // JavaScript===========================================
 const jsCopy = (done) => {
-    return src('./src/js/**/*.js')
+    return src('./src/js/**/*.js', {
+            since: lastRun(jsCopy) // 変更されたファイルのみ処理
+        })
+        .pipe(changed(`../${themeName}/js`))
         .pipe(dest(`../${themeName}/js`));
 }
 
@@ -105,13 +116,14 @@ const distClean = () => {
 
 const buildServer = (done) => {
     browserSync.init({
-        // port: 8080,
-        // files: ["**/*"],
-        proxy: "http://localhost:10044/", //ローカルのsite hostを入れる
-        // open: true,
-        // watchOptions: {
-        //   debounceDelay: 1000,
-        // },
+        proxy: "http://localhost:10044/",
+        open: false,
+        notify: false, // 通知を無効化（パフォーマンス向上）
+        ui: false, // UI無効化（パフォーマンス向上）
+        // 高速化設定
+        reloadDelay: 0, // リロード遅延なし
+        reloadDebounce: 0, // デバウンスなし
+        injectChanges: true, // CSS注入を有効化
     });
     done();
 };
@@ -123,8 +135,9 @@ const browserReload = (done) => {
 
 
 const watchFiles = () => {
-    watch("./src/php/**/*", series(phpCopy, browserReload))
-    watch("./src/scss/**/*.scss", series(compileSass, browserReload));
+    watch("./src/php/**/*", series(phpCopy, browserReload));
+    // SCSSはstreamでCSS注入するのでbrowserReload不要
+    watch("./src/scss/**/*.scss", compileSass);
     watch("./src/js/**/*.js", series(jsCopy, browserReload));
     watch("./src/img/**/*", series(imageCopy, browserReload));
     watch("./src/copy/**/*", series(copy, browserReload));

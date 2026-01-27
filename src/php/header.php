@@ -16,7 +16,7 @@
 <body <?php body_class(); ?>>
     <?php wp_body_open(); ?>
     <header class="p-header">
-        <div class="p-header__inner">
+        <div class="p-header__inner l-inner">
             <div class="p-header__logo">
                 <a href="<?php echo esc_url(home_url('/')); ?>">
                     <img src="<?php echo get_template_directory_uri(); ?>/img/common/logo.svg" alt="ジアス">

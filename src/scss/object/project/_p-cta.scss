@@ -1,11 +1,11 @@
-@use "foundation" as *;
+@use "foundation"as *;
 
 // ===========================================
 // CTA Section
 // ===========================================
 .p-cta {
-  padding: rem(60) 0;
-  background: linear-gradient(to right, #F20003, #FF6568);
+  padding-block: rem(53) rem(60);
+  background: linear-gradient(210deg, #F20003 0%, #FF6568 80%);
 
   @include mq("md") {
     padding: rem(50) 0;
@@ -31,7 +31,8 @@
 .p-cta__buttons {
   display: flex;
   justify-content: center;
-  gap: rem(20);
+  gap: rem(24);
+  margin-top: rem(27);
 
   @include mq("md") {
     flex-direction: column;
@@ -44,8 +45,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: rem(20) rem(50);
-  border-radius: rem(50);
+  border-radius: rem(20);
   font-size: rem(28);
   font-weight: $bold;
   transition: opacity 0.3s;
@@ -58,27 +58,35 @@
     font-size: rem(18);
   }
 
-  &:hover {
-    opacity: 0.8;
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.8;
+    }
   }
+
 
   &--document {
     background-color: $white;
     color: $navy;
     border: 2px solid $navy;
+    padding-block: rem(20);
+    padding-inline: rem(29) rem(40);
+
+
   }
 
   &--contact {
     background-color: $navy;
     color: $white;
+    padding-block: rem(20);
+    padding-inline: rem(25) rem(40);
+
   }
 }
 
 .p-cta__icon {
   display: inline-block;
-  width: rem(30);
-  height: rem(30);
-  margin-right: rem(12);
+  margin-right: rem(23);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -90,10 +98,14 @@
   }
 
   &--document {
-    background-image: url(../img/common/icon-document-navy.svg);
+    background-image: url(../img/common/icon_book.svg);
+    width: rem(30);
+    height: rem(36);
   }
 
   &--mail {
-    background-image: url(../img/common/icon-mail-white.svg);
+    background-image: url(../img/common/icon_mail.svg);
+    width: rem(46);
+    height: rem(30);
   }
 }

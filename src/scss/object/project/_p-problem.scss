@@ -18,7 +18,7 @@
 .p-problem__inner {
   position: relative;
   width: 100%;
-  max-width: rem(955);
+  max-width: rem(1005);
   margin-inline: auto;
   z-index: 1;
 }
@@ -59,7 +59,7 @@
   font-size: rem(32);
   font-weight: $bold;
   color: $text;
-  line-height: 1.4;
+  line-height: 1.2;
   margin: 0;
 
   @include mq("md") {
@@ -78,7 +78,7 @@
   font-family: $base-font-family;
   font-weight: $bold;
   font-size: rem(35);
-  padding: rem(8) rem(10);
+  padding: rem(2) rem(10);
 
 
   @include mq("md") {
@@ -106,7 +106,7 @@
   align-items: center;
   justify-content: center;
   background-color: $white;
-  padding: rem(25) rem(30);
+  padding: rem(23) rem(30);
   border-radius: rem(10);
   box-shadow: 0 6px 6px rgba(0, 0, 0, 0.15);
   height: 100%;
@@ -138,9 +138,9 @@
 
 
 .p-problem__text {
-  font-size: rem(20);
+  font-size: rem(24);
   font-weight: $bold;
-  line-height: 1.4;
+  line-height: 1.2;
   color: $text;
   text-align: center;
 
