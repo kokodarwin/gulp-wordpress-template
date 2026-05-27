@@ -10,7 +10,7 @@
   }
 }
 
-@media screen and (min-width:769px) {
+@media (any-hover: hover) {
   .c-imgZoom:hover img {
     transform: scale(1.2);
     transition: transform .8s;

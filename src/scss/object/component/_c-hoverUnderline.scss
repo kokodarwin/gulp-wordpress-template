@@ -1,4 +1,4 @@
-@use "foundation"as *;
+@use "foundation" as *;
 
 .c-hoverUnderline {
   position: relative;
@@ -12,15 +12,15 @@
   bottom: 0;
   width: 100%;
   height: 1px;
-  background: $black;
+  background: #000;
   opacity: 0;
   transition: opacity 0.3s ease-in-out;
 }
 
-@media screen and (min-width:768px) {
 
+
+@media (any-hover: hover) {
   .c-hoverUnderline:hover::after {
     opacity: 1;
   }
-
 }

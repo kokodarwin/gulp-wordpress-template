@@ -6,27 +6,28 @@ html {
   //pc
   font-size: 16px;
 
+
   // inner ~ 768px
   @include mq("pc") {
-    font-size: vw(strip-unit($inner), 16);
+    font-size: vw(strip-unit(1214px), 16);
   }
 
   //inner~768px
   @include mq("md") {
-    font-size: vw(375, 16);
+    font-size: vw(393, 16);
   }
 
   @include mq("sm") {
-    font-size: vw(375, 16);
+    font-size: vw(393, 16);
   }
 }
 
 body {
-  font-family: $base-font-family;
-  font-weight: $regular;
-  color: $text;
-  line-height: $line-height-base;
-  letter-spacing: $letter-spacing-base;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-weight: 400;
+  color: #222;
+  line-height: 1.6875;
+  letter-spacing: 0;
 }
 
 

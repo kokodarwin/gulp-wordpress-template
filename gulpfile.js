@@ -20,7 +20,13 @@ const sortCSSmq = require('sort-css-media-queries');
 const autoprefixer = require("autoprefixer");
 const cssdeclsort = require("css-declaration-sorter");
 
+const imagemin = require("gulp-imagemin");
+const imageminPngquant = require("imagemin-pngquant");
+const imageminMozjpeg = require("imagemin-mozjpeg");
+const imageminSvgo = require("imagemin-svgo");
+
 const browserSync = require("browser-sync");
+const webp = require("gulp-webp");
 
 const mode = require("gulp-mode")({
     modes: ["production", "development"],
@@ -30,7 +36,7 @@ const mode = require("gulp-mode")({
 const isDevelopment = mode.development();
 
 // テーマ名を変数として定義
-const themeName = "the-earth-lp";
+const themeName = "WordPress-Template";
 
 
 // PHP===========================================
@@ -93,12 +99,70 @@ const jsCopy = (done) => {
 }
 
 // image===========================================
+const imageminOption = [
+    imageminPngquant({
+        quality: [0.65, 0.8]
+    }),
+    imageminMozjpeg({
+        quality: 80
+    }),
+    imageminSvgo({
+        plugins: [
+        {
+            name: 'preset-default',
+            params: {
+                overrides: {
+                    removeViewBox: false,
+                    removeMetadata: false
+                }
+            }
+        },
+        {
+            name: 'removeAttrs',
+            params: {
+                attrs: '(color)'
+            }
+        }]
+    }),
+    imagemin.gifsicle({
+        interlaced: false,
+        optimizationLevel: 1,
+        colors: 256
+    }),
+];
+const videoExts = '*.{mp4,webm,mov,avi,ogv}';
+
+const imageminFunc = () => {
+    return src(['./src/img/**/*.{png,jpg,jpeg,svg}', `!./src/img/**/${videoExts}`])
+        .pipe(plumber({
+            errorHandler: notify.onError("Error: <%= error.message %>")
+        }))
+        .pipe(changed(`../${themeName}/img`))
+        .pipe(imagemin(imageminOption))
+        .pipe(dest(`../${themeName}/img`));
+}
+
 // 画像圧縮を無効化し、単純なコピーのみ行う（開発速度優先）
 const imageCopy = () => {
-    return src('./src/img/**/*')
+    return src(['./src/img/**/*', `!./src/img/**/${videoExts}`])
         .pipe(changed(`../${themeName}/img`))
         .pipe(dest(`../${themeName}/img`));
 }
+
+const videoCopy = () => {
+    return src(`./src/img/**/${videoExts}`)
+        .pipe(changed(`../${themeName}/img`))
+        .pipe(dest(`../${themeName}/img`));
+}
+
+// webp===========================================
+const generateWebp = (done) => {
+    src("./src/img/**/*.{png,jpg,jpeg}")
+        .pipe(changed(`../${themeName}/img`))
+        .pipe(webp())
+        .pipe(dest(`../${themeName}/img`));
+    done();
+};
 
 // copy===========================================
 const copy = (done) => {
@@ -139,7 +203,8 @@ const watchFiles = () => {
     // SCSSはstreamでCSS注入するのでbrowserReload不要
     watch("./src/scss/**/*.scss", compileSass);
     watch("./src/js/**/*.js", series(jsCopy, browserReload));
-    watch("./src/img/**/*", series(imageCopy, browserReload));
+    watch(["./src/img/**/*", `!./src/img/**/${videoExts}`], series(imageCopy, browserReload));
+    watch(`./src/img/**/${videoExts}`, series(videoCopy, browserReload));
     watch("./src/copy/**/*", series(copy, browserReload));
 };
 
@@ -148,13 +213,18 @@ module.exports = {
     php: phpCopy,
     sass: compileSass,
     js: jsCopy,
-    image: imageCopy,
     copy: copy,
+    imagemin: imageminFunc,
+    webp: generateWebp,
+    video: videoCopy,
+    image: parallel(imageminFunc, generateWebp, videoCopy),
     distclean: distClean,
-    build: series(distClean, parallel(phpCopy, compileSass, jsCopy, copy, imageCopy)),
+    // 本番ビルド: 画像圧縮・webp変換あり
+    build: series(distClean, parallel(phpCopy, compileSass, jsCopy, copy, imageminFunc, generateWebp, videoCopy)),
+    // 開発: 画像圧縮なし・軽量PostCSS
     default: series(
         distClean,
-        parallel(phpCopy, compileSass, jsCopy, copy, imageCopy),
+        parallel(phpCopy, compileSass, jsCopy, copy, imageCopy, videoCopy),
         series(buildServer, watchFiles)
     ),
 };

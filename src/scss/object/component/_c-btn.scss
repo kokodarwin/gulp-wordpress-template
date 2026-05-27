@@ -1,13 +1,13 @@
-@use "foundation"as *;
+@use "foundation" as *;
 
 .c-btn {
-  background-image: url("../img/");
+  background-image: url("../img/common/");
   background-position: center right 1.5em;
   background-repeat: no-repeat;
   background-size: rem(24) rem(24);
   background-color: transparent;
-  border: 1px solid $gray1;
-  color: $black;
+  border: 1px solid #D9D9D9;
+  color: #000;
   padding: 0 rem(10);
   min-height: rem(60);
   line-height: 1.2;
@@ -23,7 +23,7 @@
 }
 
 
-@media screen and (min-width:768px) {
+@media (any-hover: hover) {
   .c-btn:hover {
     color: #fff;
     transition: .3s all;

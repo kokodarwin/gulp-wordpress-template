@@ -1,15 +1,15 @@
-@use "foundation"as *;
+@use "foundation" as *;
 
 .l-inner {
-  width: rem(1264);
-  max-width: 100%;
+  width: 100%;
+  max-width: calc(#{$inner} + #{$padding-pc} * 2);
   padding-left: $padding-pc;
   padding-right: $padding-pc;
-  margin-right: auto;
-  margin-left: auto;
+  margin-inline: auto;
 
 
   @include mq("md") {
+    max-width: calc(#{$inner} + #{$padding-sp} * 2);
     padding-left: $padding-sp;
     padding-right: $padding-sp;
   }

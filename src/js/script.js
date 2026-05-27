@@ -26,50 +26,6 @@ jQuery(function($) {
         return false;
     });
 
-
-    //ヘッダーがスクロールすると隠れる
-    var beforePos = 0;
-    var elemTop = 0;
-
-    function ScrollAnime() {
-        var scroll = $(window).scrollTop();
-        if (scroll == 0) {
-
-        } else if (elemTop > scroll || 0 > scroll - beforePos) {
-            $('header').removeClass('UpMove');
-            $('header').addClass('DownMove');
-        } else {
-            $('header').removeClass('DownMove');
-            $('header').addClass('UpMove');
-        }
-        beforePos = scroll;
-    }
-    $(window).scroll(function() {
-        ScrollAnime();
-    });
-
-    // こちらだとトップに戻ったらdownmoveが消える
-    // var beforePos = 0;
-    // var elemTop = 0;
-
-    // function ScrollAnime() {
-    //     var scroll = $(window).scrollTop();
-    //     if (scroll == 0) {
-    //         $('header').removeClass('DownMove');
-    //     } else if (elemTop > scroll || 0 > scroll - beforePos) {
-    //         $('header').removeClass('UpMove');
-    //         $('header').addClass('DownMove');
-    //     } else {
-    //         $('header').removeClass('DownMove');
-    //         $('header').addClass('UpMove');
-    //     }
-    //     beforePos = scroll;
-    // }
-    // $(window).scroll(function() {
-    //     ScrollAnime();
-    // });
-
-
     // スムーススクロール (絶対パスのリンク先が現在のページであった場合でも作動)
 
     $(document).on("click", 'a[href*="#"]', function() {
@@ -87,12 +43,27 @@ jQuery(function($) {
         return false;
     });
 
-    // アコーディオン
-    $('.p-faq__item').removeClass('is-open');
-    $(document).on('click', '.js-faq-trigger', function() {
-        var $item = $(this).closest('.p-faq__item');
-        $item.toggleClass('is-open');
+
+    //ヘッダーがスクロールすると隠れる Safariの問題も対応済み
+
+    var beforePos = 0;
+    var elemTop = 0;
+
+    function ScrollAnime() {
+        var scroll = $(window).scrollTop();
+        if (scroll == 0) {} else if (elemTop > scroll || 0 > scroll - beforePos) {
+            $("js-header").removeClass("UpMove");
+            $("js-header").addClass("DownMove");
+        } else {
+            $("js-header").removeClass("DownMove");
+            $("js-header").addClass("UpMove");
+        }
+        beforePos = scroll;
+    }
+    $(window).scroll(function() {
+        ScrollAnime();
     });
+
 
 
 });

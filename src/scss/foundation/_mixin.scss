@@ -1,11 +1,17 @@
 @use "sass:math";
 @use "sass:map";
-@use 'variables'as *;
 
+$-mediaquerys: (
+  sm: "screen and (max-width: 600px)",
+  md: "screen and (max-width: 767px)",
+  lg: "screen and (max-width: 1024px)",
+  pc: "screen and (max-width: 1214px)",
+  xl: "screen and (max-width: 1440px)",
+);
 
 // @include mq(){}で書くとブレークポイントが反映される（初期値はmd）
 @mixin mq($mediaquery: md) {
-  @media #{map.get($mediaquerys, $mediaquery)} {
+  @media #{map.get($-mediaquerys, $mediaquery)} {
     @content;
   }
 }

@@ -4,7 +4,7 @@
 
 // 数値のみを取り出す
 @function strip-unit($number) {
-  @if meta.type-of($number)=="number"and not math.is-unitless($number) {
+  @if meta.type-of($number)=="number" and not math.is-unitless($number) {
     @return math.div($number, $number * 0 + 1);
   }
 
